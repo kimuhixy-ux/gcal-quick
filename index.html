@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1a73e8">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="らくらく予定">
+  <title>らくらく予定</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top-bar">
+    <button id="prev-btn" class="nav-btn" type="button" aria-label="前へ">‹</button>
+    <button id="today-btn" class="today-btn" type="button">今日</button>
+    <span id="range-label" class="range-label"></span>
+    <button id="next-btn" class="nav-btn" type="button" aria-label="次へ">›</button>
+    <button id="reload-btn" class="nav-btn" type="button" aria-label="再読み込み">↻</button>
+  </header>
+
+  <section id="login-view" class="login-view" hidden>
+    <p>Googleカレンダーに接続します。</p>
+    <button id="login-btn" class="login-btn" type="button">Googleでログイン</button>
+    <p id="login-note" class="login-note"></p>
+  </section>
+
+  <main id="cal-view" class="cal-view" hidden>
+    <div id="day-heads" class="day-heads"></div>
+    <div id="allday-row" class="allday-row"></div>
+    <div id="grid-scroll" class="grid-scroll">
+      <div id="grid" class="grid"></div>
+    </div>
+    <p class="hint">長押しでつまむ → 動かして移動 / 下のゴミ箱へ落とすと削除</p>
+  </main>
+
+  <div id="trash-zone" class="trash-zone" hidden>🗑 ここに落とすと削除</div>
+
+  <div id="toast" class="toast" hidden>
+    <span id="toast-text" class="toast-text"></span>
+    <button id="toast-undo" class="toast-undo" type="button">元に戻す</button>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,309 @@
+:root {
+  --bg: #ffffff;
+  --fg: #202124;
+  --sub: #5f6368;
+  --line: #e0e0e0;
+  --accent: #1a73e8;
+  --today-bg: #e8f0fe;
+  --danger: #d93025;
+  --toast-bg: #323232;
+  --hour-px: 48px;
+  --gutter-px: 40px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1e1f22;
+    --fg: #e8eaed;
+    --sub: #9aa0a6;
+    --line: #3c4043;
+    --accent: #8ab4f8;
+    --today-bg: #2a3446;
+    --danger: #f28b82;
+    --toast-bg: #e8eaed;
+  }
+}
+
+[hidden] {
+  display: none !important;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: calc(env(safe-area-inset-top) + 4px) 8px 4px;
+  border-bottom: 1px solid var(--line);
+}
+
+.nav-btn,
+.today-btn {
+  min-width: 44px;
+  min-height: 44px;
+  border: none;
+  background: none;
+  font-size: 22px;
+}
+
+.today-btn {
+  font-size: 15px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 12px;
+}
+
+.range-label {
+  flex: 1;
+  text-align: center;
+  font-weight: 600;
+}
+
+.login-view {
+  padding: 40px 16px;
+  text-align: center;
+}
+
+.login-btn {
+  min-height: 44px;
+  padding: 0 24px;
+  border: none;
+  border-radius: 22px;
+  background: var(--accent);
+  color: #fff;
+}
+
+.login-note {
+  color: var(--danger);
+  font-size: 14px;
+}
+
+.cal-view {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.day-heads,
+.allday-row,
+.grid {
+  display: grid;
+  grid-template-columns: var(--gutter-px) repeat(3, 1fr);
+}
+
+.day-head {
+  padding: 6px 0;
+  text-align: center;
+  font-size: 14px;
+  border-left: 1px solid var(--line);
+}
+
+.day-head.is-today {
+  background: var(--today-bg);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.gutter {
+  font-size: 11px;
+  color: var(--sub);
+  text-align: center;
+  padding-top: 4px;
+}
+
+.allday-row {
+  max-height: 96px;
+  overflow-y: auto;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.allday-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 28px;
+  padding: 2px;
+  border-left: 1px solid var(--line);
+}
+
+.grid-scroll {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.grid {
+  height: calc(var(--hour-px) * 24);
+}
+
+.hour-gutter {
+  position: relative;
+}
+
+.hour-label {
+  position: absolute;
+  right: 4px;
+  transform: translateY(-50%);
+  font-size: 11px;
+  color: var(--sub);
+}
+
+.day-col {
+  position: relative;
+  border-left: 1px solid var(--line);
+  /* 時刻の横線を要素で並べると数百個になるため、背景のしま模様で描く */
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--line) 0,
+    var(--line) 1px,
+    transparent 1px,
+    transparent var(--hour-px)
+  );
+}
+
+.event {
+  display: flex;
+  flex-direction: column;
+  border-radius: 4px;
+  padding: 2px 4px;
+  font-size: 12px;
+  line-height: 1.25;
+  overflow: hidden;
+  /* 長押しでつまむため、iOSの文字選択やメニューが出ないようにする */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.event:not(.all-day) {
+  position: absolute;
+  border: 1px solid var(--bg);
+}
+
+.event.all-day {
+  min-height: 24px;
+  justify-content: center;
+}
+
+.event-title {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.event-time {
+  font-size: 11px;
+  opacity: 0.9;
+}
+
+.event.all-day .event-time:empty {
+  display: none;
+}
+
+.event.read-only {
+  opacity: 0.7;
+}
+
+.event.is-dragging {
+  opacity: 0.3;
+}
+
+.event.ghost {
+  position: fixed;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.92;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+.ghost .event-time {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.hint {
+  margin: 0;
+  padding: 4px 8px calc(env(safe-area-inset-bottom) + 4px);
+  font-size: 11px;
+  color: var(--sub);
+  text-align: center;
+  border-top: 1px solid var(--line);
+}
+
+.trash-zone {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(72px + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  background: rgba(217, 48, 37, 0.85);
+  color: #fff;
+  font-weight: 700;
+}
+
+.trash-zone.is-over {
+  background: #b3261e;
+  font-size: 18px;
+}
+
+.toast {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(env(safe-area-inset-bottom) + 28px);
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 4px 4px 16px;
+  border-radius: 8px;
+  background: var(--toast-bg);
+  color: var(--bg);
+}
+
+.toast-text {
+  flex: 1;
+  font-size: 14px;
+}
+
+.toast-undo {
+  min-height: 44px;
+  padding: 0 12px;
+  border: none;
+  background: none;
+  color: var(--accent);
+  font-weight: 700;
+}
